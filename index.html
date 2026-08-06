@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080A">
+  <meta name="description" content="Интерактивная история о пути клиента для Telegram Mini App.">
+  <meta name="app-version" content="cinematic-miniapp-2.6-natural-page-scroll">
+  <title>Один день из жизни вашего клиента</title>
+
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=6JeRL_CLEPnY3E0NCLDBif1V-SpBkOPexRwNdAquDhZzWWollBoe_Hj5aq7VvATJ4IjQta6lf8TXGddn8DSkl5plOQvdatvzvhP5yUSArt3ROKUbGWAERIVwgKk5fWMhXGMBDWASsCClmeVDo7dnXYhfrNB3zS6CpHtyB2Ji2sXMa86RqoFwdZLPYgQ-OljgE_RaCisFaE6lNFBvRtxx8wl75UinEVDcY3Vqfp-4UUK3FJFYbTepzB9y9M_T_cGJyRxetcv-JeJKAF4yuF8yVw" charset="UTF-8"></script><style>
+    :root{
+      --bg:#07080a;
+      --bg-soft:#0d0f13;
+      --card:#12151b;
+      --card-2:#171a21;
+      --line:rgba(255,255,255,.09);
+      --text:#f7f3eb;
+      --muted:#9d9fa6;
+      --gold:#d7b36a;
+      --gold-light:#f1dca7;
+      --green:#83c79f;
+      --red:#db7f7f;
+      --shadow:0 24px 70px rgba(0,0,0,.46);
+      --radius-xl:30px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --safe-top:env(safe-area-inset-top,0px);
+      --safe-bottom:env(safe-area-inset-bottom,0px);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      overscroll-behavior-y:auto;
+      -webkit-tap-highlight-color:transparent;
+      overflow-x:hidden;
+      overflow-y:auto;
+    }
+
+    button,a{font:inherit}
+    button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+
+    .app{
+      width:100%;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 18% 0%,rgba(215,179,106,.10),transparent 25%),
+        linear-gradient(180deg,#07080a,#0b0d11);
+      padding-top:var(--safe-top);
+      padding-bottom:var(--safe-bottom);
+      position:relative;
+      overflow:visible;
+    }
+
+    .app::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.22;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    }
+
+    .topbar{
+      min-height:58px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 18px;
+      border-bottom:1px solid var(--line);
+      background:rgba(7,8,10,.88);
+      position:relative;
+      z-index:10;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand-dot{
+      width:31px;height:31px;border-radius:50%;
+      display:grid;place-items:center;
+      color:#1a1207;font-size:12px;font-weight:900;
+      background:radial-gradient(circle at 35% 30%,#f4dfa9,#a87e38 70%,#493115);
+      border:1px solid rgba(241,220,167,.45);
+      box-shadow:0 0 24px rgba(215,179,106,.18);
+    }
+    .top-note{color:var(--muted);font-size:12px}
+
+    .stage{
+      position:relative;
+      z-index:1;
+      display:block;
+      min-height:calc(100vh - 58px - var(--safe-top));
+      overflow:visible;
+    }
+
+    .view{
+      display:none;
+      width:100%;
+      min-height:calc(100vh - 58px - var(--safe-top));
+      overflow:visible;
+      animation:fadeIn .55s ease both;
+    }
+    .view.active{display:flex}
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(10px)}
+      to{opacity:1;transform:none}
+    }
+
+    .intro{
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:30px 22px;
+      position:relative;
+    }
+    .intro-inner{max-width:760px}
+    .intro-line{
+      opacity:0;
+      transform:translateY(12px);
+      font-size:clamp(38px,9vw,78px);
+      line-height:1.02;
+      letter-spacing:-.055em;
+      font-weight:850;
+      margin:8px 0;
+    }
+    .intro-line.show{animation:lineIn .8s cubic-bezier(.22,1,.36,1) forwards}
+    @keyframes lineIn{to{opacity:1;transform:none}}
+    .intro-kicker{
+      color:var(--gold-light);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:11px;
+      font-weight:900;
+      opacity:0;
+      margin-bottom:22px;
+    }
+    .intro-kicker.show{animation:lineIn .7s ease forwards}
+    .intro-cta{
+      opacity:0;
+      margin-top:28px;
+    }
+    .intro-cta.show{animation:lineIn .7s ease forwards}
+    .btn{
+      border:0;
+      border-radius:15px;
+      padding:15px 20px;
+      cursor:pointer;
+      font-weight:850;
+      transition:.22s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      text-decoration:none;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#171107;
+      background:linear-gradient(135deg,#f2dca6,#b98c40);
+      box-shadow:0 14px 40px rgba(215,179,106,.18);
+    }
+    .btn-secondary{
+      color:var(--text);
+      background:rgba(255,255,255,.055);
+      border:1px solid var(--line);
+    }
+
+    .story{
+      display:none;
+      min-height:calc(100vh - 58px - var(--safe-top));
+      overflow:visible;
+      background:
+        radial-gradient(circle at 85% 6%,rgba(215,179,106,.07),transparent 20%),
+        var(--bg);
+    }
+    .story.active{display:block}
+    .story.active{display:grid}
+
+    .client-header{
+      position:sticky;
+      top:58px;
+      z-index:12;
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      gap:13px;
+      border-bottom:1px solid var(--line);
+      background:rgba(10,11,14,.97);
+    }
+    .avatar{
+      width:48px;height:48px;border-radius:17px;
+      display:grid;place-items:center;
+      font-size:25px;
+      background:linear-gradient(135deg,rgba(215,179,106,.24),rgba(255,255,255,.05));
+      border:1px solid rgba(215,179,106,.18);
+    }
+    .client-meta{min-width:0}
+    .client-meta b{display:block;font-size:16px}
+    .client-meta small{color:var(--muted)}
+    .online{
+      margin-left:auto;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      color:var(--green);
+      font-size:12px;
+    }
+    .online-dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 12px rgba(131,199,159,.8);
+      animation:pulse 1.8s infinite;
+    }
+    @keyframes pulse{50%{opacity:.35}}
+
+    .chat{
+      overflow:visible;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .bubble{
+      max-width:min(82%,620px);
+      padding:13px 15px;
+      border-radius:18px;
+      line-height:1.46;
+      font-size:15px;
+      opacity:0;
+      transform:translateY(10px) scale(.985);
+    }
+    .bubble.show{animation:bubbleIn .42s ease forwards}
+    @keyframes bubbleIn{to{opacity:1;transform:none}}
+    .bubble.client{
+      align-self:flex-start;
+      background:var(--card-2);
+      border:1px solid var(--line);
+      border-bottom-left-radius:6px;
+    }
+    .bubble.system{
+      align-self:center;
+      max-width:90%;
+      background:transparent;
+      color:var(--muted);
+      text-align:center;
+      font-size:12px;
+      padding:7px 10px;
+    }
+    .bubble.you{
+      align-self:flex-end;
+      background:linear-gradient(135deg,rgba(215,179,106,.18),rgba(215,179,106,.08));
+      border:1px solid rgba(215,179,106,.22);
+      border-bottom-right-radius:6px;
+    }
+
+    .typing{
+      align-self:flex-start;
+      display:none;
+      gap:4px;
+      padding:13px 15px;
+      border-radius:18px;
+      border-bottom-left-radius:6px;
+      background:var(--card-2);
+      border:1px solid var(--line);
+    }
+    .typing.show{display:flex}
+    .typing span{
+      width:7px;height:7px;border-radius:50%;
+      background:#9fa2a8;
+      animation:typing 1.15s infinite;
+    }
+    .typing span:nth-child(2){animation-delay:.15s}
+    .typing span:nth-child(3){animation-delay:.3s}
+    @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+    .actions-wrap{
+      overflow:visible;
+      border-top:1px solid var(--line);
+      padding:14px 16px calc(18px + var(--safe-bottom));
+      background:rgba(8,9,12,.98);
+      box-shadow:0 -16px 40px rgba(0,0,0,.18);
+      position:relative;
+      z-index:5;
+    }
+    .actions-title{
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:10px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-weight:800;
+    }
+    .actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .action{
+      min-height:94px;
+      border:1px solid var(--line);
+      border-radius:17px;
+      color:var(--text);
+      background:rgba(255,255,255,.035);
+      padding:14px;
+      text-align:left;
+      cursor:pointer;
+      transition:.22s ease;
+    }
+    .action:hover{
+      transform:translateY(-2px);
+      border-color:rgba(215,179,106,.42);
+      background:rgba(215,179,106,.06);
+    }
+    .action:disabled{opacity:.55;cursor:default;transform:none}
+    .action-icon{font-size:21px;display:block;margin-bottom:8px}
+    .action b{display:block;font-size:14px;margin-bottom:4px}
+    .action small{color:var(--muted);line-height:1.35}
+
+    .achievement{
+      position:fixed;
+      left:50%;
+      top:calc(74px + var(--safe-top));
+      z-index:50;
+      transform:translate(-50%,-18px);
+      width:min(90%,420px);
+      padding:13px 15px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      border:1px solid rgba(215,179,106,.28);
+      border-radius:16px;
+      background:#14171d;
+      box-shadow:var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transition:.32s ease;
+    }
+    .achievement.show{opacity:1;transform:translate(-50%,0)}
+    .achievement-icon{font-size:24px}
+    .achievement b{display:block;font-size:14px}
+    .achievement small{color:var(--muted)}
+
+    .final{
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:30px 22px;
+      overflow-y:auto;
+    }
+    .final-inner{max-width:760px;margin:auto}
+    .final-sequence{
+      min-height:310px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+    }
+    .final-line{
+      opacity:0;
+      transform:translateY(10px);
+      margin:7px 0;
+      font-size:clamp(25px,6vw,52px);
+      line-height:1.05;
+      letter-spacing:-.04em;
+      font-weight:820;
+    }
+    .final-line.small{
+      font-size:clamp(17px,3.8vw,23px);
+      color:var(--muted);
+      font-weight:500;
+      line-height:1.5;
+      letter-spacing:0;
+      max-width:650px;
+    }
+    .final-line.show{animation:lineIn .75s ease forwards}
+    .reveal-word{
+      font-size:clamp(60px,16vw,130px);
+      color:var(--gold-light);
+      letter-spacing:-.07em;
+      text-transform:uppercase;
+      text-shadow:0 0 45px rgba(215,179,106,.18);
+    }
+
+    .final-offer{
+      opacity:0;
+      margin-top:24px;
+      padding:24px;
+      border:1px solid rgba(215,179,106,.25);
+      border-radius:24px;
+      background:linear-gradient(135deg,rgba(215,179,106,.09),rgba(255,255,255,.025));
+    }
+    .final-offer.show{animation:lineIn .7s ease forwards}
+    .final-offer h2{
+      margin:0 0 12px;
+      font-size:clamp(28px,6vw,46px);
+      line-height:1.04;
+      letter-spacing:-.045em;
+    }
+    .final-offer p{
+      margin:0 auto;
+      max-width:650px;
+      color:#d6d5d0;
+      line-height:1.58;
+    }
+    .final-buttons{
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .badge-row{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:18px;
+    }
+    .badge{
+      padding:8px 11px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.035);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    @media(max-width:620px){
+      .top-note{display:none}
+      .client-header{
+        top:58px;
+        padding:10px 14px;
+      }
+      .avatar{width:38px;height:38px;border-radius:12px;font-size:20px}
+      .chat{
+        overflow:visible;
+        padding:12px;
+        gap:8px;
+      }
+      .bubble{max-width:90%;font-size:14px;padding:10px 12px}
+      .actions-wrap{
+        overflow:visible;
+        padding:10px 12px calc(16px + var(--safe-bottom));
+      }
+      .actions-title{margin-bottom:7px}
+      .actions{grid-template-columns:1fr;gap:8px}
+      .action{
+        min-height:0;
+        padding:11px 13px;
+        display:grid;
+        grid-template-columns:31px 1fr;
+        column-gap:9px;
+        align-items:center;
+      }
+      .action-icon{
+        grid-row:1 / span 2;
+        margin:0;
+        font-size:21px;
+      }
+      .action b{margin:0 0 2px;font-size:14px}
+      .action small{font-size:12px}
+      .app::before{display:none}
+    }
+
+    @media(max-width:410px){
+      .intro-line{font-size:44px}
+      .actions-wrap{max-height:50dvh}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+      .intro-line,.intro-kicker,.intro-cta,.bubble,.final-line,.final-offer{opacity:1;transform:none}
+    }
+  </style>
+
+  <script>
+    (function () {
+      function postTelegramEvent(name, data) {
+        var payload = JSON.stringify(data || {});
+        try {
+          if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === "function") {
+            window.TelegramWebviewProxy.postEvent(name, payload);
+            return;
+          }
+        } catch (e) {}
+        try {
+          if (window.external && typeof window.external.notify === "function") {
+            window.external.notify(JSON.stringify({eventType:name,eventData:data || {}}));
+            return;
+          }
+        } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(JSON.stringify({eventType:name,eventData:data || {}}), "*");
+          }
+        } catch (e) {}
+      }
+
+      window.__telegramFastReady = postTelegramEvent;
+      postTelegramEvent("web_app_ready", {});
+      postTelegramEvent("web_app_expand", {});
+    })();
+  </script>
+
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot">S</div>
+        <span>Один клиент</span>
+      </div>
+      <div class="top-note" id="topNote">Интерактивная история</div>
+    </header>
+
+    <section class="stage">
+      <section class="view intro active" id="introView">
+        <div class="intro-inner">
+          <div class="intro-kicker" id="introKicker">История начинается прямо сейчас</div>
+          <div class="intro-line" id="intro1">Сегодня</div>
+          <div class="intro-line" id="intro2">один человек</div>
+          <div class="intro-line" id="intro3">решил купить</div>
+          <div class="intro-line gold" id="intro4">ваш продукт.</div>
+          <div class="intro-cta" id="introCta">
+            <button class="btn btn-primary" id="startBtn">Узнать, что произошло →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view story" id="storyView">
+        <div class="client-header">
+          <div class="avatar" id="avatar">👩🏻</div>
+          <div class="client-meta">
+            <b id="clientName">Анна</b>
+            <small id="clientRole">Психолог, 37 лет</small>
+          </div>
+          <div class="online"><span class="online-dot"></span>онлайн</div>
+        </div>
+
+        <div class="chat" id="chat">
+          <div class="typing" id="typing"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="actions-wrap" id="actionsWrap">
+          <div class="actions-title">Выберите действие</div>
+          <div class="actions" id="actions"></div>
+        </div>
+      </section>
+
+      <section class="view final" id="finalView">
+        <div class="final-inner">
+          <div class="final-sequence" id="finalSequence"></div>
+
+          <div class="final-offer" id="finalOffer">
+            <h2>Теперь соберите такую систему для своего бизнеса.</h2>
+            <p>На челлендже <b id="challengeName">«Воронка, которая продаёт за вас»</b> вы создадите путь клиента, интерактивный инструмент, контент, лендинг и продажи — шаг за шагом.</p>
+
+            <div class="badge-row" id="badgeRow"></div>
+
+            <div class="final-buttons">
+              <a href="#" class="btn btn-primary" id="ctaBtn">Хочу собрать такую систему →</a>
+              <button class="btn btn-secondary" id="restartBtn">Пройти с другим клиентом</button>
+              <button class="btn btn-secondary" id="shareBtn">Поделиться</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="achievement" id="achievement">
+    <div class="achievement-icon" id="achievementIcon">🏆</div>
+    <div>
+      <b id="achievementTitle">Достижение</b>
+      <small id="achievementText">Вы удержали внимание клиента</small>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      CTA_URL: "https://irinaryaskina.ru/voronka_challenge/",
+      CHALLENGE_NAME: "«Воронка, которая продаёт за вас»",
+      SHARE_URL: "https://t.me/SaveYourClientBot"
+    };
+
+    const $ = id => document.getElementById(id);
+    let tg = null;
+    let clientIndex = 0;
+    let sceneIndex = 0;
+    let score = 0;
+    let achievements = [];
+    let currentClient = null;
+    let telegramReady = false;
+
+    const clients = [
+      {
+        name:"Анна",
+        role:"Психолог, 37 лет",
+        avatar:"👩🏻",
+        opening:[
+          "Сегодня утром я увидела ваш пост.",
+          "Он будто был написан про меня.",
+          "Я открыла профиль… и задержалась."
+        ]
+      },
+      {
+        name:"Марина",
+        role:"Нутрициолог, 42 года",
+        avatar:"👩🏼",
+        opening:[
+          "Коллега прислала мне ссылку на ваш блог.",
+          "Я давно ищу способ продавать без ежедневной гонки.",
+          "Кажется, здесь может быть ответ."
+        ]
+      },
+      {
+        name:"Елена",
+        role:"Коуч, 34 года",
+        avatar:"👩🏽",
+        opening:[
+          "Я увидела ваш комментарий в профессиональном чате.",
+          "Перешла в профиль и начала читать.",
+          "Мне всё откликается. Но что делать дальше?"
+        ]
+      }
+    ];
+
+    const scenes = [
+      {
+        system:"Клиент открыл ваш профиль и ищет следующий шаг.",
+        prompt:"Что вы сделаете?",
+        options:[
+          {
+            icon:"🎁",
+            title:"Дать полезный инструмент",
+            subtitle:"Помочь получить первый личный результат",
+            reply:"Ого. Это действительно про мою ситуацию.",
+            consequence:"Теперь мне хочется понять больше.",
+            points:3,
+            achievement:["🎯","Вы удержали внимание","Клиент получил первый личный результат"]
+          },
+          {
+            icon:"💸",
+            title:"Продать сразу",
+            subtitle:"Показать основной продукт без подготовки",
+            reply:"Кажется, меня уже продают…",
+            consequence:"Я ещё не успела понять, можно ли вам доверять.",
+            points:0
+          },
+          {
+            icon:"📚",
+            title:"Дать ещё контент",
+            subtitle:"Оставить читать посты без маршрута",
+            reply:"Полезно. Сохраню на потом.",
+            consequence:"Но я всё ещё не понимаю, что делать дальше.",
+            points:1
+          },
+          {
+            icon:"💬",
+            title:"Позвать в личные сообщения",
+            subtitle:"Предложить написать вам напрямую",
+            reply:"Наверное, пока рано писать.",
+            consequence:"Я просто продолжу наблюдать.",
+            points:1
+          }
+        ]
+      },
+      {
+        system:"Клиент получил первый результат и ждёт продолжения.",
+        prompt:"Ваш следующий ход",
+        options:[
+          {
+            icon:"🧭",
+            title:"Объяснить результат",
+            subtitle:"Показать, что он означает и куда двигаться",
+            reply:"Теперь я вижу не просто совет, а целую систему.",
+            consequence:"Кажется, вы действительно понимаете мою задачу.",
+            points:3,
+            achievement:["🏆","Доверие сформировано","Вы не бросили клиента после первого результата"]
+          },
+          {
+            icon:"✅",
+            title:"Сказать «Спасибо»",
+            subtitle:"Завершить взаимодействие",
+            reply:"Хорошо. Спасибо.",
+            consequence:"Я закрою страницу и вернусь к своим делам.",
+            points:0
+          },
+          {
+            icon:"🛍️",
+            title:"Показать все продукты",
+            subtitle:"Предложить сразу всю линейку",
+            reply:"Слишком много всего.",
+            consequence:"Не понимаю, что подходит именно мне.",
+            points:0
+          },
+          {
+            icon:"⏳",
+            title:"Дать срочную скидку",
+            subtitle:"Подтолкнуть ограничением времени",
+            reply:"Почему меня торопят?",
+            consequence:"Я ещё не уверена, что готова покупать.",
+            points:1
+          }
+        ]
+      },
+      {
+        system:"Клиент уже заинтересован, но ещё проверяет вас.",
+        prompt:"Как вы укрепите доверие?",
+        options:[
+          {
+            icon:"🧩",
+            title:"Показать логику работы",
+            subtitle:"Объяснить этапы и связь каждого шага с результатом",
+            reply:"Вот теперь всё встало на свои места.",
+            consequence:"Я понимаю, как вы работаете и чего ожидать.",
+            points:3,
+            achievement:["🔥","Выстроена логика","Клиент видит путь, а не набор случайных действий"]
+          },
+          {
+            icon:"🚀",
+            title:"Усилить обещания",
+            subtitle:"Добавить громкие формулировки о результате",
+            reply:"Звучит слишком красиво.",
+            consequence:"Я начинаю сомневаться.",
+            points:0
+          },
+          {
+            icon:"📖",
+            title:"Продолжать бесплатно",
+            subtitle:"Давать ещё больше материалов",
+            reply:"Здесь столько пользы.",
+            consequence:"Пожалуй, пока просто почитаю.",
+            points:1
+          },
+          {
+            icon:"📞",
+            title:"Позвать на созвон",
+            subtitle:"Не объясняя, что там будет",
+            reply:"Не уверена, что готова к звонку.",
+            consequence:"Отложу решение.",
+            points:1
+          }
+        ]
+      },
+      {
+        system:"Клиент почти готов купить.",
+        prompt:"Что вы предложите?",
+        options:[
+          {
+            icon:"✨",
+            title:"Один понятный первый шаг",
+            subtitle:"Связать его задачу с конкретным доступным продуктом",
+            reply:"Да. Это именно тот шаг, который я могу сделать сейчас.",
+            consequence:"Я готова попробовать.",
+            points:3,
+            achievement:["✨","Клиент дошёл до решения","Предложение появилось в правильный момент"]
+          },
+          {
+            icon:"👑",
+            title:"Самый дорогой продукт",
+            subtitle:"Сразу предложить максимальный формат",
+            reply:"Для первого шага это слишком много.",
+            consequence:"Я, пожалуй, подумаю.",
+            points:0
+          },
+          {
+            icon:"🗂️",
+            title:"Дать список вариантов",
+            subtitle:"Пусть клиент сам выберет",
+            reply:"Я не понимаю, что мне нужно.",
+            consequence:"Слишком сложно принимать решение.",
+            points:0
+          },
+          {
+            icon:"🤐",
+            title:"Ничего не предлагать",
+            subtitle:"Ждать, пока клиент сам спросит",
+            reply:"Наверное, здесь ничего не продают.",
+            consequence:"Я просто уйду.",
+            points:0
+          }
+        ]
+      },
+      {
+        system:"Покупка состоялась. История ещё не закончена.",
+        prompt:"Что будет после оплаты?",
+        options:[
+          {
+            icon:"🌱",
+            title:"Дать быстрый старт",
+            subtitle:"Первый результат и понятное продолжение",
+            reply:"Я сразу поняла, что сделала правильный выбор.",
+            consequence:"Теперь я готова идти дальше и рекомендовать вас.",
+            points:3,
+            achievement:["🌟","Путь завершён","Клиент получил ценность и видит следующий шаг"]
+          },
+          {
+            icon:"📦",
+            title:"Просто отправить материалы",
+            subtitle:"Оставить клиента одного",
+            reply:"Кажется, я не понимаю, с чего начать.",
+            consequence:"Мотивация быстро падает.",
+            points:0
+          },
+          {
+            icon:"🛒",
+            title:"Сразу продать ещё",
+            subtitle:"Не дожидаясь первого результата",
+            reply:"Я ещё не успела получить пользу.",
+            consequence:"Слишком рано для следующего предложения.",
+            points:0
+          },
+          {
+            icon:"🏁",
+            title:"Закончить на покупке",
+            subtitle:"Не строить повторный маршрут",
+            reply:"Продукт был полезным.",
+            consequence:"Но я не знаю, что можно сделать дальше.",
+            points:1
+          }
+        ]
+      }
+    ];
+
+    function haptic(type){
+      try{
+        if(!tg || !tg.HapticFeedback) return;
+        if(type==="success") tg.HapticFeedback.notificationOccurred("success");
+        else if(type==="warning") tg.HapticFeedback.notificationOccurred("warning");
+        else tg.HapticFeedback.impactOccurred("light");
+      }catch(e){}
+    }
+
+    function showView(id){
+      document.querySelectorAll(".view").forEach(function(v){
+        v.classList.remove("active");
+        v.style.display="none";
+      });
+      var target=$(id);
+      target.classList.add("active");
+      target.style.display=(id==="storyView")?"block":"flex";
+      window.scrollTo(0,0);
+    }
+
+    function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+
+    function scrollChatToBottom(){
+      var wrap=$("actionsWrap");
+      if(!wrap) return;
+      setTimeout(function(){
+        try{
+          wrap.scrollIntoView({behavior:"smooth",block:"start"});
+        }catch(e){
+          window.scrollTo(0,document.body.scrollHeight);
+        }
+      },80);
+    }
+
+    async function runIntro(){
+      await delay(60);
+      $("introKicker").classList.add("show");
+      await delay(180);
+      $("intro1").classList.add("show");
+      await delay(210);
+      $("intro2").classList.add("show");
+      await delay(210);
+      $("intro3").classList.add("show");
+      await delay(210);
+      $("intro4").classList.add("show");
+      await delay(260);
+      $("introCta").classList.add("show");
+    }
+
+    function addBubble(text,type="client"){
+      const div=document.createElement("div");
+      div.className=`bubble ${type}`;
+      div.textContent=text;
+      $("chat").insertBefore(div,$("typing"));
+      requestAnimationFrame(()=>div.classList.add("show"));
+      scrollChatToBottom();
+      return div;
+    }
+
+    async function typeMessage(text,type="client",wait=850){
+      $("typing").classList.add("show");
+      scrollChatToBottom();
+      await delay(wait);
+      $("typing").classList.remove("show");
+      addBubble(text,type);
+      await delay(260);
+    }
+
+    function renderActions(){
+      const scene=scenes[sceneIndex];
+      $("actions").innerHTML="";
+      $("actionsWrap").style.display="block";
+
+      scene.options.forEach(option=>{
+        const btn=document.createElement("button");
+        btn.className="action";
+        btn.innerHTML=`
+          <span class="action-icon">${option.icon}</span>
+          <b>${option.title}</b>
+          <small>${option.subtitle}</small>
+        `;
+        btn.onclick=()=>chooseAction(option);
+        $("actions").appendChild(btn);
+      });
+
+      requestAnimationFrame(()=>{
+        $("actionsWrap").scrollTop=0;
+        $("actionsWrap").scrollIntoView({block:"end",behavior:"smooth"});
+      });
+    }
+
+    async function startStory(){
+      haptic("light");
+      currentClient=clients[clientIndex % clients.length];
+      sceneIndex=0;
+      score=0;
+      achievements=[];
+
+      $("avatar").textContent=currentClient.avatar;
+      $("clientName").textContent=currentClient.name;
+      $("clientRole").textContent=currentClient.role;
+      $("chat").innerHTML='<div class="typing" id="typing"><span></span><span></span><span></span></div>';
+
+      showView("storyView");
+      $("topNote").textContent="История клиента";
+      $("actionsWrap").style.display="none";
+
+      if(tg && tg.BackButton){
+        try{tg.BackButton.show()}catch(e){}
+      }
+
+      addBubble("Сегодня, 10:14","system");
+      for(const line of currentClient.opening){
+        await typeMessage(line,"client",780);
+      }
+      renderActions();
+    }
+
+    async function chooseAction(option){
+      document.querySelectorAll(".action").forEach(b=>b.disabled=true);
+      $("actionsWrap").style.display="none";
+      haptic(option.points>=3?"success":"warning");
+
+      addBubble(option.title,"you");
+      score+=option.points;
+
+      await delay(380);
+      await typeMessage(option.reply,"client",900);
+      await typeMessage(option.consequence,"client",720);
+
+      if(option.achievement){
+        achievements.push(option.achievement);
+        showAchievement(option.achievement);
+      }
+
+      sceneIndex++;
+
+      if(sceneIndex<scenes.length){
+        await delay(260);
+        renderActions();
+      }else{
+        await delay(900);
+        await finishStory();
+      }
+    }
+
+    function showAchievement(data){
+      $("achievementIcon").textContent=data[0];
+      $("achievementTitle").textContent=data[1];
+      $("achievementText").textContent=data[2];
+      $("achievement").classList.add("show");
+      setTimeout(()=>$("achievement").classList.remove("show"),2600);
+    }
+
+    async function finishStory(){
+      showView("finalView");
+      $("topNote").textContent="Финал";
+      if(tg && tg.BackButton){
+        try{tg.BackButton.hide()}catch(e){}
+      }
+
+      $("finalSequence").innerHTML="";
+      $("finalOffer").classList.remove("show");
+
+      const success=score>=11;
+      const mid=score>=7 && score<11;
+
+      let lines;
+      if(success){
+        lines=[
+          ["Вы провели клиента до покупки.","big"],
+          ["Но важнее другое.","small"],
+          ["Каждый следующий шаг был понятен заранее.","small"],
+          ["Вы только что построили…","small"],
+          ["ВОРОНКУ","word"]
+        ];
+      }else if(mid){
+        lines=[
+          [`${currentClient.name} почти купила.`,"big"],
+          ["Но в маршруте появился разрыв.","small"],
+          ["Она не сказала «нет».","small"],
+          ["Она просто не увидела следующий шаг.","small"],
+          ["Именно это исправляет…","small"],
+          ["ВОРОНКА","word"]
+        ];
+      }else{
+        lines=[
+          [`${currentClient.name} закрыла страницу.`,"big"],
+          ["Она не сказала «нет».","small"],
+          ["Она просто не увидела следующий шаг.","small"],
+          ["Так каждый день уходят будущие клиенты.","small"],
+          ["Решение называется…","small"],
+          ["ВОРОНКА","word"]
+        ];
+      }
+
+      for(const item of lines){
+        const div=document.createElement("div");
+        div.className="final-line";
+        if(item[1]==="small") div.classList.add("small");
+        if(item[1]==="word") div.classList.add("reveal-word");
+        div.textContent=item[0];
+        $("finalSequence").appendChild(div);
+        await delay(item[1]==="word"?700:520);
+        div.classList.add("show");
+      }
+
+      $("badgeRow").innerHTML="";
+      const labels=achievements.length
+        ? achievements.map(a=>a[0]+" "+a[1])
+        : ["🎯 Вы нашли точку потери"];
+
+      labels.forEach(label=>{
+        const span=document.createElement("span");
+        span.className="badge";
+        span.textContent=label;
+        $("badgeRow").appendChild(span);
+      });
+
+      await delay(850);
+      $("finalOffer").classList.add("show");
+      haptic("success");
+
+      if(tg && tg.BottomButton){
+        try{
+          tg.BottomButton.setParams({
+            text:"ХОЧУ СОБРАТЬ ТАКУЮ СИСТЕМУ",
+            color:"#D7B36A",
+            text_color:"#171107",
+            is_visible:true,
+            is_active:true
+          });
+          tg.BottomButton.offClick(openCta);
+          tg.BottomButton.onClick(openCta);
+          tg.BottomButton.show();
+        }catch(e){}
+      }
+    }
+
+    function openCta(){
+      haptic("success");
+      if(tg && typeof tg.openLink==="function"){
+        tg.openLink(CONFIG.CTA_URL);
+      }else{
+        window.open(CONFIG.CTA_URL,"_blank","noopener");
+      }
+    }
+
+    function restart(){
+      clientIndex++;
+      if(tg && tg.BottomButton){
+        try{tg.BottomButton.hide()}catch(e){}
+      }
+      startStory();
+    }
+
+    function share(){
+      const text="Я прошёл(а) интерактивную историю «Один клиент». Попробуй провести клиента до покупки.";
+      const url=`https://t.me/share/url?url=${encodeURIComponent(CONFIG.SHARE_URL)}&text=${encodeURIComponent(text)}`;
+
+      if(tg && typeof tg.openTelegramLink==="function"){
+        tg.openTelegramLink(url);
+      }else if(navigator.share){
+        navigator.share({title:"Один клиент",text,url:CONFIG.SHARE_URL}).catch(()=>{});
+      }else{
+        navigator.clipboard?.writeText(`${text} ${CONFIG.SHARE_URL}`);
+      }
+    }
+
+    function initTelegram(){
+      if(telegramReady) return;
+      telegramReady=true;
+
+      try{
+        tg=window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        if(!tg) return;
+
+        tg.ready();
+        tg.expand();
+
+        if(typeof tg.setHeaderColor==="function") tg.setHeaderColor("#07080A");
+        if(typeof tg.setBackgroundColor==="function") tg.setBackgroundColor("#07080A");
+        if(typeof tg.setBottomBarColor==="function") tg.setBottomBarColor("#07080A");
+
+        if(tg.BackButton){
+          tg.BackButton.onClick(()=>{
+            if($("storyView").classList.contains("active")){
+              showView("introView");
+              $("topNote").textContent="Интерактивная история";
+              try{tg.BackButton.hide()}catch(e){}
+            }
+          });
+        }
+      }catch(e){}
+    }
+
+    $("challengeName").textContent=CONFIG.CHALLENGE_NAME;
+    $("ctaBtn").href=CONFIG.CTA_URL;
+    $("ctaBtn").onclick=e=>{
+      if(tg){e.preventDefault();openCta()}
+    };
+    $("startBtn").onclick=startStory;
+    $("restartBtn").onclick=restart;
+    $("shareBtn").onclick=share;
+
+    runIntro();
+
+    (function loadTelegram(){
+      if(window.Telegram && window.Telegram.WebApp){
+        initTelegram();
+        return;
+      }
+
+      var s=document.createElement("script");
+      s.src="https://telegram.org/js/telegram-web-app.js";
+      s.async=true;
+      s.onload=initTelegram;
+      s.onerror=function(){
+        /* Основная история продолжает работать без нативных функций. */
+      };
+
+      requestAnimationFrame(function(){
+        document.head.appendChild(s);
+      });
+    })();
+  </script>
+</body>
+</html>
